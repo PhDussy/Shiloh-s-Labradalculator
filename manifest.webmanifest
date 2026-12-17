@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "Shiloh\u2019s Labradalculator",
+  "short_name": "Labradalculator",
+  "description": "Research Toolkit / V8.0 \u2014 protein quantification, preparation and electrophoresis",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

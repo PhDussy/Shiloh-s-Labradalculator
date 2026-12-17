@@ -1,0 +1,5 @@
+const CACHE='labradalculador-toolkit-v8.0-engraved-serif-20261217';
+const ASSETS=['./','./index.html','./style.css','./data.js','./core.js','./app.js','./extensions.js','./motion.js','./manifest.webmanifest','./logo.png','./icon-192.png','./icon-512.png'];
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('labradalculador-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',event=>{const req=event.request;if(req.method!=='GET'||new URL(req.url).origin!==self.location.origin)return;event.respondWith(fetch(req).then(response=>{if(response.ok&&ASSETS.some(a=>new URL(a,self.registration.scope).href===req.url)){const copy=response.clone();event.waitUntil(caches.open(CACHE).then(c=>c.put(req,copy)));}return response;}).catch(async()=>{const c=await caches.open(CACHE);return (await c.match(req,{ignoreSearch:true}))||(req.mode==='navigate'?await c.match('./index.html'):Response.error());}));});
